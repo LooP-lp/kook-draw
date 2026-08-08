@@ -1,0 +1,28 @@
+[package]
+name = "kook-draw"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "dbghelp"
+crate-type = ["cdylib"]
+
+[dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Threading",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_SystemInformation",
+    "Win32_System_Environment",
+    "Win32_System_SystemServices",
+    "Win32_Security",
+] }
+
+[profile.release]
+opt-level = "s"
+strip = true
+panic = "abort"
