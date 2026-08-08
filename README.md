@@ -25,11 +25,14 @@ KOOK 是一款基于 Electron 的语音/游戏工具。当你在游戏中呼出 
 ## 怎么用
 
 ```powershell
-# 构建 + 部署到 KOOK（默认 D:\KOOK，可传 -KookRoot 指定）
-.\build.ps1
+# 构建（release 优化，产物位于 target/release/dbghelp.dll）
+cargo build -r
+
+# 手动部署：把 DLL 复制到 KOOK 的 app-*/ 目录
+Copy-Item .\target\release\dbghelp.dll "D:\KOOK\app-*\dbghelp.dll"
 
 # 重新运行 KOOK 使悬浮窗生效
-# KOOK 每次更新后（出现新 app-* 目录）需重新执行本脚本
+# KOOK 每次更新后（出现新 app-* 目录）需重新构建并部署
 ```
 
 ## 目录结构
@@ -38,7 +41,6 @@ KOOK 是一款基于 Electron 的语音/游戏工具。当你在游戏中呼出 
 kook-draw/
 ├── Cargo.toml            # cdylib，产物名为 dbghelp.dll
 ├── build.rs              # 解析真实 dbghelp 导出表，生成 .def + forwarders.rs 空桩
-├── build.ps1             # 构建并部署到 KOOK app-*/ 目录
 ├── src/
 │   ├── lib.rs            # DllMain：转发初始化 + IAT Hook UpdateLayeredWindow + GDI 绘制
 │   └── forwarders_mod.rs # 把 FWD_SLOTS 填充为真实 System32\dbghelp.dll 函数指针
